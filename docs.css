@@ -125,6 +125,26 @@ html[lang=th] .document h1 { font-size: clamp(2.45rem, 4.2vw, 4.15rem); }
 .status-page .reader-body li { margin-top: 23px; padding: 0; }
 .status-page .reader-body li > strong:first-child { display: block; font-size: 1.1em; margin-bottom: 4px; }
 .status-page #releases li > strong { color: var(--gold); }
+/* AI credits: one panel, two equal halves on a shared logo line. */
+.document #ai-tools ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #15264480, #0d182e80);
+}
+.document .ai-tool { display: grid; align-content: start; justify-items: start; margin: 0; padding: clamp(26px, 3vw, 40px) clamp(22px, 2.8vw, 38px); }
+.document .ai-tool + .ai-tool { border-inline-start: 1px solid var(--line); }
+.ai-tool-logo { display: block; width: auto; max-width: 100%; }
+/* Both marks fill a 42px line. The ChatGPT file includes 11px of clear space at this size. */
+.ai-tool-claude { height: 34px; margin-block: 4px; }
+.ai-tool-chatgpt { height: 64px; margin: -11px; }
+.document .ai-tool-maker { margin-top: 20px; font-weight: 600; }
+.document .ai-tool-maker + p { margin-top: 4px; }
 .document-source { display: flex; align-items: center; gap: 4px 28px; margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line); flex-wrap: wrap; font-size: .95rem; }
 .document-source a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; }
 .document-source a:last-child { margin-left: auto; }
@@ -187,6 +207,8 @@ html[lang=th] .document h1 { font-size: clamp(2.45rem, 4.2vw, 4.15rem); }
   .document p { margin-top: 12px; }
   .document-source { display: grid; margin-top: 35px; gap: 0; }
   .document-source a:last-child { margin-left: 0; }
+  .document #ai-tools ul { grid-template-columns: minmax(0, 1fr); margin-top: 22px; }
+  .document .ai-tool + .ai-tool { border-inline-start: 0; border-top: 1px solid var(--line); }
   .document-table { margin-block: 18px; }
   .document table, .document tbody { display: block; }
   .document thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

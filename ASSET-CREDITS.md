@@ -1,5 +1,18 @@
 # Asset credits
 
+<!-- section:ai-tools -->
+
+## AI tools used for this website
+
+Wachirawich Kripindakul makes LunaV and used these AI tools to help write and design this website.
+
+- **Claude** [Anthropic](https://claude.com) Helped update the pages for LunaV 5.1.2, check the text against the app, and build this credits section.
+- **ChatGPT** [OpenAI](https://chatgpt.com) Helped design and write the website. OpenAI ImageGen created the mountain lake and café images.
+
+The two images are `assets/night-lake.webp` and `assets/cafe-example.webp`. Their sample descriptions are illustrative, and the café distance is simulated.
+
+Claude is a trademark of Anthropic. ChatGPT is a trademark of OpenAI. The logos identify the tools and do not imply sponsorship or endorsement. [Anthropic trademark guidelines](https://www.anthropic.com/legal/trademark-guidelines) · [OpenAI brand guidelines](https://openai.com/brand/)
+
 ## Moon
 
 `assets/moon.webp` uses a full Moon image from NASA’s **Moon Phase and Libration, 2021** (SVS 4874).
@@ -10,8 +23,6 @@
 - SVS content is in the public domain unless otherwise noted. [SVS FAQ](https://svs.gsfc.nasa.gov/help/#frequently-asked-questions) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 
 LunaV uses this image of a past Moon phase as decoration. Its use implies no NASA endorsement.
-
-The mountain lake in `assets/night-lake.webp` and café in `assets/cafe-example.webp` were generated with OpenAI ImageGen for LunaV. The sample descriptions are illustrative. The café distance is simulated.
 
 ## Social preview
 

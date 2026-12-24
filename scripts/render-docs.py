@@ -26,12 +26,18 @@ PAGES = [
      'LunaV’s AGPL terms and how to ask for a separate commercial licence.',
      'เงื่อนไข AGPL ของ LunaV และวิธีสอบถามสิทธิเชิงพาณิชย์เพิ่มเติม'),
     ('ASSET-CREDITS.md', 'credits.html', 'Credits and sources', 'เครดิตและแหล่งที่มา',
-     'Sources and licences for the models, images, and fonts used in LunaV.',
-     'ที่มาและสิทธิการใช้งานของโมเดล ภาพ และฟอนต์ที่ LunaV ใช้'),
+     'AI tools, images, and fonts used for the LunaV website, with their sources and licences.',
+     'เครื่องมือ AI ภาพ และฟอนต์ที่ใช้ในเว็บไซต์ LunaV พร้อมที่มาและสิทธิการใช้งาน'),
 ]
 LINK_MAP = {page[0]: page[1] for page in PAGES}
 LINK_MAP.update({'docs/th/' + page[0]: page[1] for page in PAGES})
 LINK_MAP["../../LICENSE"] = "LICENSE"  # Thai Markdown lives two levels below the published page.
+# Official, unmodified logo files. The Markdown item is "- **Tool** [Maker](url) text".
+TOOL_LOGOS = {
+    'Claude': ('assets/claude-logo.svg', 9156, 2000),
+    'ChatGPT': ('assets/chatgpt-logo.svg', 1994, 611),
+}
+TOOL_ITEM = re.compile(r'^\*\*(' + '|'.join(TOOL_LOGOS) + r')\*\* (\[[^\]]+\]\([^\s)]+\)) (.+)$')
 TOKEN = re.compile(r'(`[^`\n]+`|\*\*.+?\*\*|\[[^\]\n]+\]\([^\s)]+\)|<https?://[^>\n]+>)')
 
 
@@ -68,6 +74,14 @@ def inline(text):
 
 def language(text):
     return ' lang="th"' if re.search(r'[\u0E00-\u0E7F]', text) else ''
+
+
+def tool_item(match):
+    name, maker, text = match.groups()
+    logo, width, height = TOOL_LOGOS[name]
+    return (f'<li class="ai-tool"{language(text)}><img class="ai-tool-logo ai-tool-{name.lower()}" src="{logo}" '
+            f'alt="{name}" width="{width}" height="{height}"><p class="ai-tool-maker">{inline(maker)}</p>'
+            f'<p>{inline(text)}</p></li>')
 
 
 def table_cells(line):
@@ -121,7 +135,8 @@ def render_markdown(source, locale='en'):
                 while index < len(lines) and lines[index].startswith('  ') and not lines[index].strip().startswith('- '):
                     item += ' ' + lines[index].strip()
                     index += 1
-                output.append('<li' + language(item) + '>' + inline(item) + '</li>')
+                tool = TOOL_ITEM.match(item)
+                output.append(tool_item(tool) if tool else '<li' + language(item) + '>' + inline(item) + '</li>')
             output.append('</ul>')
             continue
         paragraph = line
@@ -207,7 +222,7 @@ def render_page(source, target, title_en, title_th, description_en, description_
   <link rel="preload" href="assets/fonts/noto-sans-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=luna-20261103-safari">
   <link rel="stylesheet" href="site-shell.css?v={SITE_SHELL_VERSION}">
-  <link rel="stylesheet" href="docs.css?v=luna-20261214-sky">
+  <link rel="stylesheet" href="docs.css?v=luna-20261224-credits">
   <script src="site-shell.js?v={SITE_SHELL_VERSION}" defer></script>
   <script src="docs-language.js?v=luna-20261214-sky" defer></script>
   <title data-title-th="{escape(title_th, quote=True)} — LunaV" data-title-en="{escape(title_en, quote=True)} — LunaV">{escape(title_th)} — LunaV</title>
@@ -255,7 +270,7 @@ def render_page(source, target, title_en, title_th, description_en, description_
   </main>
   <footer class="document-footer">
     <div class="wrap document-footer-inner">
-      <p>© 2026 Wachirawich Kripindakul<br>{translated('พัฒนาเว็บไซต์โดยมี ChatGPT ช่วย', 'Website built with help from ChatGPT.')}</p>
+      <p>© 2026 Wachirawich Kripindakul</p>
       <nav aria-label="ท้ายหน้า" data-en-aria="Footer"><a href="https://github.com/koomean/visionassistant" data-en="Project on GitHub">โครงการบน GitHub</a><a href="LICENSE">AGPL-3.0-or-later</a><a href="project-status.html" data-en="Project status">สถานะโครงการ</a><a href="licensing.html" data-en="Licensing">การอนุญาตใช้สิทธิ</a><a href="credits.html" data-en="Credits">เครดิต</a></nav>
     </div>
   </footer>

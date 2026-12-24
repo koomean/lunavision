@@ -1,5 +1,18 @@
 # เครดิตทรัพยากร
 
+<!-- section:ai-tools -->
+
+## AI ที่ช่วยทำเว็บไซต์นี้
+
+Wachirawich Kripindakul เป็นผู้จัดทำ LunaV และใช้เครื่องมือ AI ต่อไปนี้ช่วยเขียนและออกแบบเว็บไซต์
+
+- **Claude** [Anthropic](https://claude.com) ช่วยอัปเดตหน้าเว็บสำหรับ LunaV 5.1.2 ตรวจข้อความเทียบกับแอป และทำส่วนเครดิตนี้
+- **ChatGPT** [OpenAI](https://chatgpt.com) ช่วยออกแบบและเขียนเว็บไซต์ ภาพทะเลสาบกับภูเขาและภาพร้านกาแฟสร้างด้วย OpenAI ImageGen
+
+ภาพทั้งสองคือ `assets/night-lake.webp` และ `assets/cafe-example.webp` คำบรรยายภาพเป็นตัวอย่าง และระยะในร้านกาแฟเป็นค่าจำลอง
+
+Claude เป็นเครื่องหมายการค้าของ Anthropic ส่วน ChatGPT เป็นเครื่องหมายการค้าของ OpenAI โลโก้ใช้เพื่อระบุเครื่องมือเท่านั้น ไม่ได้หมายความว่าทั้งสองบริษัทสนับสนุนหรือรับรองโครงการ [แนวทางเครื่องหมายการค้าของ Anthropic](https://www.anthropic.com/legal/trademark-guidelines) · [แนวทางแบรนด์ของ OpenAI](https://openai.com/brand/)
+
 ## ภาพดวงจันทร์
 
 `assets/moon.webp` ใช้ภาพพระจันทร์เต็มดวงจาก **Moon Phase and Libration, 2021** ของ NASA (SVS 4874)
@@ -10,8 +23,6 @@
 - เนื้อหาของ SVS เป็นสาธารณสมบัติ ยกเว้นรายการที่ระบุไว้เป็นอย่างอื่น [คำถามที่พบบ่อยของ SVS](https://svs.gsfc.nasa.gov/help/#frequently-asked-questions) · [แนวทางการใช้สื่อของ NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 
 LunaV ใช้ภาพดวงจันทร์จากอดีตเพื่อประกอบเว็บไซต์ การใช้ภาพนี้ไม่ได้สื่อว่า NASA รับรองโครงการ
-
-ภาพทะเลสาบและภูเขาใน `assets/night-lake.webp` และภาพร้านกาแฟใน `assets/cafe-example.webp` สร้างด้วย OpenAI ImageGen สำหรับ LunaV คำบรรยายและระยะในร้านกาแฟเป็นตัวอย่างจำลอง
 
 ## ภาพตัวอย่างเมื่อแชร์
 

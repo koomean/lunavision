@@ -19,12 +19,13 @@ test('every page has a bilingual header with demo and device access', () => {
   }
 });
 
-test('every footer credits ChatGPT for website assistance in both languages', () => {
+test('AI tools are credited only on the credits page, with both logos in both languages', () => {
   for (const [name, { html }] of pages) {
-    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
-    const credits = footer.match(/data-en="[^"]*ChatGPT[^"]*">[^<]*ChatGPT[^<]*</g) ?? [];
-    assert.equal(credits.length, 1, name);
+    if (name !== 'credits.html') assert.doesNotMatch(html, /ChatGPT|OpenAI|Claude|Anthropic/i, name);
   }
+  const { html } = pages.get('credits.html');
+  assert.doesNotMatch(html.match(/<footer\b[\s\S]*?<\/footer>/)[0], /ChatGPT|OpenAI|Claude|Anthropic/i);
+  for (const logo of ['claude', 'chatgpt']) assert.equal(html.split('src="assets/' + logo + '-logo.svg"').length - 1, 2, logo);
 });
 
 test('section jumps and controls reference unique IDs', () => {
