@@ -424,7 +424,7 @@
       objects: [
         {
           keywords: ['เอกสาร', 'กระดาษ', 'รายงาน', 'document', 'paper', 'page'],
-          nameTh: 'แผ่นเอกสารตรงกลางภาพ',
+          nameTh: 'แผ่นเอกสาร',
           nameEn: 'The document page',
           rect: { x: 0.04, y: 0.05, w: 0.92, h: 0.90 },
           point: { x: 0.50, y: 0.50 },
@@ -1292,8 +1292,8 @@
       const valTh = inCm ? `${Math.round(meters * 10) * 10} เซนติเมตร` : `${meters.toFixed(1)} เมตร`;
       const valEn = inCm ? `${Math.round(meters * 10) * 10} cm` : `${meters.toFixed(1)} meters`;
       return isEn
-        ? `${subjectEn} is about ${valEn} from the camera in the Depth Anything 3 Metric simulation.`
-        : `${subjectTh}อยู่ห่างกล้องประมาณ ${valTh} ในการจำลอง Depth Anything 3 Metric`;
+        ? `${subjectEn} is about ${valEn} from the camera in the Depth Anything 3 Metric simulation. This is an estimate and may be off.`
+        : `${subjectTh}อยู่ห่างกล้องประมาณ ${valTh} ในการจำลอง Depth Anything 3 Metric เป็นค่าประมาณ อาจคลาดเคลื่อนได้`;
     }
     const valTh = inCm ? `${Math.round(meters * 100)} เซนติเมตร` : `${meters.toFixed(2)} เมตร`;
     const valEn = inCm ? `${Math.round(meters * 100)} cm` : `${meters.toFixed(2)} meters`;
@@ -1331,6 +1331,14 @@
       }
     }
 
+    // Follow-up about the confirmed object in the same photo (positionInPhoto, 5.0.0).
+    const confirmed = state.confirmedObject;
+    if (confirmed && /^(?:แล้ว)?(?:มัน)?อยู่(?:ที่|ตรง)?ไหน(?:ครับ|คะ|ค่ะ)?[?.!]*$|^where is it[?.!]*$/.test(qLower)) {
+      setActivePipelineStage('qwen');
+      if (confirmed.centered) return { text: isEn ? 'The object is centered in this photo.' : `${confirmed.nameTh}อยู่ตรงกลางภาพ` };
+      return { text: isEn ? `It is at the ${confirmed.dirEn} of this photo.` : `อยู่ทาง${confirmed.dirTh}ของภาพ` };
+    }
+
     // 1. Nearby Object Finder (NearbyObjectFinder.swift)
     const isFinder = /ช่วยหา|หา.*อยู่ไหน|อยู่ตรงไหน|help me find|where is|find my|find the/i.test(qLower);
     if (isFinder) {
@@ -1341,7 +1349,7 @@
         return {
           text: isEn
             ? 'I couldn’t find it in this photo. Aim the camera at another area (or switch to the Desk scene for keys) and ask again.'
-            : 'ยังไม่พบของที่หาในภาพนี้ ลองเล็งกล้องไปอีกบริเวณแล้วถามใหม่ (หากต้องการหากุญแจ ลองสลับไปที่ฉาก “โต๊ะทำงาน”)',
+            : 'ไม่เห็นของที่หาในภาพนี้ ลองหันกล้องไปทางอื่นแล้วถามใหม่ (หากต้องการหากุญแจ ลองสลับไปที่ฉาก “โต๊ะทำงาน”)',
           centeredCue: false
         };
       }
@@ -1349,14 +1357,14 @@
         return {
           text: isEn
             ? `The object (${matched.nameEn.toLowerCase()}) is centered in this photo.`
-            : `ของที่หา (${matched.nameTh}) อยู่กลางภาพนี้`,
+            : `${matched.nameTh}อยู่ตรงกลางภาพ`,
           centeredCue: true
         };
       }
       return {
         text: isEn
           ? `The object is at the ${matched.dirEn} of this photo. Aim the camera that way and ask again.`
-          : `ของที่หาอยู่ด้าน${matched.dirTh}ของภาพนี้ ลองเล็งกล้องไปทางนั้นแล้วถามอีกครั้ง`,
+          : `${matched.nameTh}อยู่ทาง${matched.dirTh}ของภาพ ลองหันกล้องไปทางนั้นแล้วถามอีกครั้ง`,
         centeredCue: false
       };
     }

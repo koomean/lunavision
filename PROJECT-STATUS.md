@@ -1,32 +1,40 @@
 # LunaV project status
 
-**LunaV 4.2.0 (build 10)** is the current research build for iPhone and requires iOS 27.0 or later. The source release was published on **13 December 2026** in Thailand.
+**LunaV 5.1.2 (build 14)** is the current research build for iPhone and requires iOS 27.0 or later. The source release was published on **24 December 2026** in Thailand.
 
-## What changed in 4.2.0
+## What changed in 5.1.2
 
-- **Ask about the same object.** After LunaV identifies an object, you can ask how far away it is and then request centimetres. When several objects match, LunaV asks you to specify a side or colour.
-- **Measure from the camera to the object.** LunaV checks several points on the object’s surface to limit interference from the background. It handles requests for an object’s dimensions separately. You can calibrate the same camera and depth source with reference measurements taken at several distances.
-- **Read printed prices and times.** LunaV uses Apple Vision OCR to check prices, complete times and time ranges against the text in the photo. Focused Thai summaries keep related lines together.
-- **Reduce repeated work.** Apple Dictation starts preparing first. Questions about the same photo can reuse its scanned text. On phones that use Depth Anything 3, LunaV can ask for clarification before estimating depth. Large model loads use the memory budget iOS reports.
+- **Wait for focus.** When the camera has just restarted, LunaV waits for steady focus and gives LiDAR time to start. The wait is at least 1 second on LiDAR models and 0.5 seconds on others. After 2.5 seconds it takes the photo anyway. If the live view is already in focus, it takes the photo at once.
+- **Retry LiDAR once.** If LiDAR returns too little data, the app takes one more photo by itself before it asks you to try again.
+- **See the live view during a new photo.** The screen shows the camera instead of the previous photo and asks you to hold still.
+- **Ask about distance again.** If LiDAR could not measure the photo you kept, asking again takes a new photo.
 
 [Try the workflow in the web demo](demo.html) · [See how the app works](lunavision-architecture.html)
+
+<!-- section:earlier-builds -->
+
+## Earlier 5.x builds
+
+- **5.1.1 (build 13), 24 December 2026.** Questions in Thai get short spoken sentences, and answers to common Thai counting questions include the counting word. Long photo descriptions keep the finished part. Distance answers and error messages use simpler words. [Release notes](https://github.com/koomean/visionassistant/releases/tag/v5.1.1-source)
+- **5.1.0 (build 12), 24 December 2026.** The answer model starts loading while you are still speaking if memory allows. Finding an object processes the photo once. The model file is about 360 MiB smaller. [Release notes](https://github.com/koomean/visionassistant/releases/tag/v5.1.0-source)
+- **5.0.0 (build 11), 23 December 2026.** Ask “Where is it?” after LunaV confirms an object in a photo. The iOS app uses Apple Dictation for voice questions and no longer includes WhisperKit. [Release notes](https://github.com/koomean/visionassistant/releases/tag/v5.0.0-source)
 
 <!-- section:test-results -->
 
 ## Latest test results
 
-On **13 December 2026**, focused Swift tests for the 4.2.0 source ran on an **Apple Silicon Mac** with simulated inputs. **82 of 82 cases passed** across the two groups below.
+On **24 December 2026**, the 5.1.2 tests ran on the **iPhone 17e and iPhone 18 Pro Simulators**. The source ZIP, with the model files added, also built as an unsigned Release app for iPhone.
 
 | Test group | Passed | What it covered |
 | --- | ---: | --- |
-| Distance and calibration | **64/64** | Matching the right object, rejecting ambiguous targets and background readings, checking surface samples, and combining calibration samples. |
-| Printed text and summaries | **18/18** | 15 checks for finding printed text, including prices and full time ranges, and 3 checks for summaries that keep related text together. |
+| Unit tests | **372/372** | App logic, including the new rules for waiting for focus and retrying LiDAR. |
+| Interface tests | **25/26** | App screens and controls. One folding-display test was skipped, and none failed. |
 
-These tests cover the Swift logic for the listed cases. Camera, microphone and LiDAR performance on a physical iPhone, plus extended memory and battery comparisons for build 10, are pending.
+The Simulator has no camera. For the focus and LiDAR fixes, these tests cover the waiting and retry rules, not the camera itself. The fixes have not been tested on a physical iPhone. Speed, memory use, battery life and distance accuracy on a phone are also pending for the 5.x builds.
 
 <!-- section:releases -->
 
 ## Source releases
 
-- **LunaV 4.2.0 (build 10).** Open the source in Xcode 27.1 or later. Follow the app README to prepare the models and configure signing. [Release notes](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source) · [Source ZIP](https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip) · [SHA-256 checksum](https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/SHA256SUMS.txt)
+- **LunaV 5.1.2 (build 14).** Open the source in Xcode 27.1 or later. Follow the app README to prepare the models and configure signing. The model files are the same as in 5.1.1. [Release notes](https://github.com/koomean/visionassistant/releases/tag/v5.1.2-source) · [Source ZIP](https://github.com/koomean/visionassistant/releases/download/v5.1.2-source/LunaV-5.1.2-source.zip) · [SHA-256 checksum](https://github.com/koomean/visionassistant/releases/download/v5.1.2-source/SHA256SUMS.txt)
 - **LunaV Lite 4.2.0 (build 9).** The separate edition for iPhone and iPad requires iOS or iPadOS 27.0 or later. [LunaV Lite](lite.html) · [Lite source release](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite)

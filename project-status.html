@@ -116,10 +116,10 @@
         <a class="document-back" href="resources.html"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="All resources">ข้อมูลโครงการทั้งหมด</span></a>
         <div data-document-language="th" lang="th">
 <h1 lang="th">สถานะโครงการ LunaV</h1>
-<p lang="th"><strong>LunaV 4.2.0 (บิลด์ 10)</strong> คือบิลด์ปัจจุบันของแอปต้นแบบวิจัยสำหรับ iPhone ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ <strong>13 ธันวาคม 2026</strong> ตามเวลาไทย</p>
+<p lang="th"><strong>LunaV 5.1.2 (บิลด์ 14)</strong> คือบิลด์ปัจจุบันของแอปต้นแบบวิจัยสำหรับ iPhone ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ <strong>24 ธันวาคม 2026</strong> ตามเวลาไทย</p>
 </div><div data-document-language="en" lang="en">
 <h1>LunaV project status</h1>
-<p><strong>LunaV 4.2.0 (build 10)</strong> is the current research build for iPhone and requires iOS 27.0 or later. The source release was published on <strong>13 December 2026</strong> in Thailand.</p>
+<p><strong>LunaV 5.1.2 (build 14)</strong> is the current research build for iPhone and requires iOS 27.0 or later. The source release was published on <strong>24 December 2026</strong> in Thailand.</p>
 </div>
       </div>
       <div class="reader-orbit" aria-hidden="true">
@@ -140,79 +140,94 @@
           <span data-en="Contents">สารบัญ</span><span class="reader-location"></span>
           <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
         </button>
-        <div id="reader-links"><a href="#doc-what-changed-in-4-2-0"><span data-en="What changed in 4.2.0">สิ่งที่เปลี่ยนใน 4.2.0</span></a><a href="#test-results"><span data-en="Latest test results">ผลทดสอบล่าสุด</span></a><a href="#releases"><span data-en="Source releases">ดาวน์โหลดซอร์สโค้ด</span></a></div>
+        <div id="reader-links"><a href="#doc-what-changed-in-5-1-2"><span data-en="What changed in 5.1.2">สิ่งที่เปลี่ยนใน 5.1.2</span></a><a href="#earlier-builds"><span data-en="Earlier 5.x builds">บิลด์ก่อนหน้าในรุ่น 5</span></a><a href="#test-results"><span data-en="Latest test results">ผลทดสอบล่าสุด</span></a><a href="#releases"><span data-en="Source releases">ดาวน์โหลดซอร์สโค้ด</span></a></div>
       </nav>
       <article class="document reader-body">
-        <section id="doc-what-changed-in-4-2-0" tabindex="-1"><div data-document-language="th" lang="th">
-<h2 lang="th">สิ่งที่เปลี่ยนใน 4.2.0</h2>
+        <section id="doc-what-changed-in-5-1-2" tabindex="-1"><div data-document-language="th" lang="th">
+<h2 lang="th">สิ่งที่เปลี่ยนใน 5.1.2</h2>
 <ul>
-<li lang="th"><strong>ถามต่อเรื่องวัตถุเดิม</strong> เมื่อ LunaV ระบุวัตถุได้แล้ว คุณถามระยะต่อหรือขอให้ตอบเป็นเซนติเมตรได้ ถ้ามีหลายชิ้นตรงกับคำถาม แอปจะขอให้ระบุด้านหรือสี</li>
-<li lang="th"><strong>วัดระยะจากกล้องถึงผิววัตถุ</strong> แอปตรวจหลายจุดบนผิววัตถุเพื่อลดผลจากพื้นหลัง และแยกคำถามเรื่องขนาดวัตถุไว้คนละขั้นตอน คุณเพิ่มค่าปรับเทียบจากหลายระยะสำหรับกล้องและแหล่งข้อมูลระยะเดียวกันได้</li>
-<li lang="th"><strong>อ่านราคาและเวลาที่พิมพ์ไว้</strong> แอปใช้ผล Apple Vision OCR ตรวจราคา เวลาเต็ม และช่วงเวลา การสรุปข้อความภาษาไทยเฉพาะเรื่องจะเก็บบรรทัดที่เกี่ยวข้องไว้ด้วยกัน</li>
-<li lang="th"><strong>ลดงานที่ทำซ้ำ</strong> แอปเริ่มเตรียม Apple Dictation ก่อน และใช้ผลอ่านตัวอักษรจากภาพเดิมซ้ำได้ บนเครื่องที่ใช้ Depth Anything 3 แอปขอให้ระบุวัตถุเพิ่มได้ก่อนประเมินระยะ และตรวจหน่วยความจำที่ iOS อนุญาตให้ใช้ก่อนโหลดโมเดลขนาดใหญ่</li>
+<li lang="th"><strong>รอให้โฟกัสนิ่งก่อนถ่าย</strong> เมื่อกล้องเพิ่งเปิดใหม่ แอปรอให้โฟกัสนิ่งและให้เวลา LiDAR เริ่มทำงาน อย่างน้อย 1 วินาทีบนเครื่องที่มี LiDAR และ 0.5 วินาทีบนเครื่องอื่น เมื่อครบ 2.5 วินาทีแอปจะถ่ายเลย ถ้าภาพสดโฟกัสอยู่แล้ว แอปจะถ่ายทันที</li>
+<li lang="th"><strong>ถ่ายซ้ำเองเมื่อ LiDAR ได้ข้อมูลไม่พอ</strong> แอปถ่ายใหม่ให้หนึ่งครั้งก่อนบอกให้คุณลองอีกครั้ง</li>
+<li lang="th"><strong>เห็นภาพสดระหว่างถ่ายภาพใหม่</strong> หน้าจอแสดงภาพจากกล้องแทนภาพเก่า และบอกให้ถือเครื่องนิ่ง ๆ</li>
+<li lang="th"><strong>ถามระยะซ้ำได้</strong> ถ้า LiDAR วัดระยะจากภาพเดิมที่ใช้อยู่ไม่ได้ เมื่อถามอีกครั้งแอปจะถ่ายภาพใหม่ให้</li>
 </ul>
 <p lang="th"><a href="demo.html">ลองขั้นตอนบนเว็บเดโม</a> · <a href="lunavision-architecture.html">ดูแผนผังการทำงาน</a></p>
 </div><div data-document-language="en" lang="en">
-<h2>What changed in 4.2.0</h2>
+<h2>What changed in 5.1.2</h2>
 <ul>
-<li><strong>Ask about the same object.</strong> After LunaV identifies an object, you can ask how far away it is and then request centimetres. When several objects match, LunaV asks you to specify a side or colour.</li>
-<li><strong>Measure from the camera to the object.</strong> LunaV checks several points on the object’s surface to limit interference from the background. It handles requests for an object’s dimensions separately. You can calibrate the same camera and depth source with reference measurements taken at several distances.</li>
-<li><strong>Read printed prices and times.</strong> LunaV uses Apple Vision OCR to check prices, complete times and time ranges against the text in the photo. Focused Thai summaries keep related lines together.</li>
-<li><strong>Reduce repeated work.</strong> Apple Dictation starts preparing first. Questions about the same photo can reuse its scanned text. On phones that use Depth Anything 3, LunaV can ask for clarification before estimating depth. Large model loads use the memory budget iOS reports.</li>
+<li><strong>Wait for focus.</strong> When the camera has just restarted, LunaV waits for steady focus and gives LiDAR time to start. The wait is at least 1 second on LiDAR models and 0.5 seconds on others. After 2.5 seconds it takes the photo anyway. If the live view is already in focus, it takes the photo at once.</li>
+<li><strong>Retry LiDAR once.</strong> If LiDAR returns too little data, the app takes one more photo by itself before it asks you to try again.</li>
+<li><strong>See the live view during a new photo.</strong> The screen shows the camera instead of the previous photo and asks you to hold still.</li>
+<li><strong>Ask about distance again.</strong> If LiDAR could not measure the photo you kept, asking again takes a new photo.</li>
 </ul>
 <p><a href="demo.html">Try the workflow in the web demo</a> · <a href="lunavision-architecture.html">See how the app works</a></p>
 </div></section>
+<section id="earlier-builds" tabindex="-1"><div data-document-language="th" lang="th">
+<h2 lang="th">บิลด์ก่อนหน้าในรุ่น 5</h2>
+<ul>
+<li lang="th"><strong>5.1.1 (บิลด์ 13) 24 ธันวาคม 2026</strong> ตอบคำถามภาษาไทยเป็นประโยคพูดสั้น ๆ และเติมลักษณนามเมื่อถามจำนวน เช่น ถาม “กี่ตัว” ตอบ “1 ตัว” คำอธิบายภาพที่ยาวเกินจะเก็บส่วนที่จบประโยคแล้ว ข้อความเรื่องระยะและข้อความแจ้งปัญหาใช้คำง่ายขึ้น <a href="https://github.com/koomean/visionassistant/releases/tag/v5.1.1-source">รายละเอียดรุ่น</a></li>
+<li lang="th"><strong>5.1.0 (บิลด์ 12) 24 ธันวาคม 2026</strong> เริ่มโหลดโมเดลตอบคำถามระหว่างที่คุณยังพูดอยู่ถ้าหน่วยความจำพอ การหาวัตถุประมวลผลภาพเพียงครั้งเดียว และไฟล์โมเดลเล็กลงประมาณ 360 MiB <a href="https://github.com/koomean/visionassistant/releases/tag/v5.1.0-source">รายละเอียดรุ่น</a></li>
+<li lang="th"><strong>5.0.0 (บิลด์ 11) 23 ธันวาคม 2026</strong> ถามต่อว่า “อยู่ตรงไหน” ได้หลังแอปยืนยันวัตถุในภาพแล้ว แอป iOS ใช้ Apple Dictation รับคำถามเสียงและไม่มี WhisperKit ในตัวแอปแล้ว <a href="https://github.com/koomean/visionassistant/releases/tag/v5.0.0-source">รายละเอียดรุ่น</a></li>
+</ul>
+</div><div data-document-language="en" lang="en">
+<h2>Earlier 5.x builds</h2>
+<ul>
+<li><strong>5.1.1 (build 13), 24 December 2026.</strong> Questions in Thai get short spoken sentences, and answers to common Thai counting questions include the counting word. Long photo descriptions keep the finished part. Distance answers and error messages use simpler words. <a href="https://github.com/koomean/visionassistant/releases/tag/v5.1.1-source">Release notes</a></li>
+<li><strong>5.1.0 (build 12), 24 December 2026.</strong> The answer model starts loading while you are still speaking if memory allows. Finding an object processes the photo once. The model file is about 360 MiB smaller. <a href="https://github.com/koomean/visionassistant/releases/tag/v5.1.0-source">Release notes</a></li>
+<li><strong>5.0.0 (build 11), 23 December 2026.</strong> Ask “Where is it?” after LunaV confirms an object in a photo. The iOS app uses Apple Dictation for voice questions and no longer includes WhisperKit. <a href="https://github.com/koomean/visionassistant/releases/tag/v5.0.0-source">Release notes</a></li>
+</ul>
+</div></section>
 <section id="test-results" tabindex="-1"><div data-document-language="th" lang="th">
 <h2 lang="th">ผลทดสอบล่าสุด</h2>
-<p lang="th">วันที่ <strong>13 ธันวาคม 2026</strong> ทดสอบโค้ด Swift ของซอร์ส 4.2.0 เฉพาะส่วนบน <strong>Mac ชิป Apple Silicon</strong> ด้วยข้อมูลจำลอง ผ่าน <strong>82 จาก 82 กรณี</strong> ในสองชุดด้านล่าง</p>
+<p lang="th">วันที่ <strong>24 ธันวาคม 2026</strong> ทดสอบรุ่น 5.1.2 บน <strong>เครื่องจำลอง iPhone 17e และ iPhone 18 Pro</strong> และนำซอร์ส ZIP ที่เพิ่มไฟล์โมเดลแล้วไปสร้างแอปแบบ Release สำหรับ iPhone ได้สำเร็จ โดยยังไม่ได้เซ็นแอป</p>
 <div class="document-table"><table role="table" aria-label="ตาราง ผลทดสอบล่าสุด"><thead role="rowgroup"><tr role="row">
 <th scope="col" role="columnheader">ชุดทดสอบ</th>
 <th scope="col" role="columnheader">ผ่าน</th>
 <th scope="col" role="columnheader">สิ่งที่ตรวจ</th>
 </tr></thead><tbody role="rowgroup">
 <tr role="row">
-<td role="cell"><span class="cell-heading" aria-hidden="true">ชุดทดสอบ</span>ระยะและการปรับเทียบ</td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">ผ่าน</span><strong>64/64</strong></td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">สิ่งที่ตรวจ</span>เลือกวัตถุให้ตรงคำถาม ขอข้อมูลเพิ่มเมื่อกำกวม คัดค่าจากพื้นหลัง ตรวจจุดบนผิววัตถุ และรวมค่าปรับเทียบ</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">ชุดทดสอบ</span>การทำงานย่อย</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">ผ่าน</span><strong>372/372</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">สิ่งที่ตรวจ</span>การทำงานของโค้ดในแอป รวมถึงเงื่อนไขใหม่เรื่องการรอโฟกัสและการถ่ายซ้ำเมื่อ LiDAR ได้ข้อมูลไม่พอ</td>
 </tr>
 <tr role="row">
-<td role="cell"><span class="cell-heading" aria-hidden="true">ชุดทดสอบ</span>การอ่านข้อความและสรุป</td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">ผ่าน</span><strong>18/18</strong></td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">สิ่งที่ตรวจ</span>การค้นข้อความที่พิมพ์ไว้ 15 กรณี รวมราคาและช่วงเวลา และการสรุปโดยคงบรรทัดที่เกี่ยวข้องไว้ด้วยกัน 3 กรณี</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">ชุดทดสอบ</span>หน้าจอแอป</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">ผ่าน</span><strong>25/26</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">สิ่งที่ตรวจ</span>หน้าจอและปุ่มต่าง ๆ ข้ามการทดสอบจอพับ 1 รายการ และไม่มีรายการที่ไม่ผ่าน</td>
 </tr>
 </tbody></table></div>
-<p lang="th">ผลนี้ครอบคลุมการทำงานของโค้ด Swift ตามกรณีในตาราง การตรวจกล้อง ไมโครโฟน และ LiDAR บน iPhone จริง รวมถึงการวัดหน่วยความจำและแบตเตอรี่ต่อเนื่องของบิลด์ 10 ยังรอดำเนินการ</p>
+<p lang="th">เครื่องจำลองไม่มีกล้อง สำหรับส่วนที่แก้เรื่องโฟกัสและ LiDAR ผลนี้จึงยืนยันได้เฉพาะเงื่อนไขการรอและการถ่ายซ้ำ ไม่รวมการทำงานของกล้องจริง และยังไม่ได้ทดสอบบน iPhone จริง ความเร็ว หน่วยความจำ แบตเตอรี่ และความแม่นยำของระยะบนเครื่องจริงของรุ่น 5 ก็ยังรอการวัด</p>
 </div><div data-document-language="en" lang="en">
 <h2>Latest test results</h2>
-<p>On <strong>13 December 2026</strong>, focused Swift tests for the 4.2.0 source ran on an <strong>Apple Silicon Mac</strong> with simulated inputs. <strong>82 of 82 cases passed</strong> across the two groups below.</p>
+<p>On <strong>24 December 2026</strong>, the 5.1.2 tests ran on the <strong>iPhone 17e and iPhone 18 Pro Simulators</strong>. The source ZIP, with the model files added, also built as an unsigned Release app for iPhone.</p>
 <div class="document-table"><table role="table" aria-label="Latest test results"><thead role="rowgroup"><tr role="row">
 <th scope="col" role="columnheader">Test group</th>
 <th scope="col" role="columnheader">Passed</th>
 <th scope="col" role="columnheader">What it covered</th>
 </tr></thead><tbody role="rowgroup">
 <tr role="row">
-<td role="cell"><span class="cell-heading" aria-hidden="true">Test group</span>Distance and calibration</td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">Passed</span><strong>64/64</strong></td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">What it covered</span>Matching the right object, rejecting ambiguous targets and background readings, checking surface samples, and combining calibration samples.</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">Test group</span>Unit tests</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">Passed</span><strong>372/372</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">What it covered</span>App logic, including the new rules for waiting for focus and retrying LiDAR.</td>
 </tr>
 <tr role="row">
-<td role="cell"><span class="cell-heading" aria-hidden="true">Test group</span>Printed text and summaries</td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">Passed</span><strong>18/18</strong></td>
-<td role="cell"><span class="cell-heading" aria-hidden="true">What it covered</span>15 checks for finding printed text, including prices and full time ranges, and 3 checks for summaries that keep related text together.</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">Test group</span>Interface tests</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">Passed</span><strong>25/26</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">What it covered</span>App screens and controls. One folding-display test was skipped, and none failed.</td>
 </tr>
 </tbody></table></div>
-<p>These tests cover the Swift logic for the listed cases. Camera, microphone and LiDAR performance on a physical iPhone, plus extended memory and battery comparisons for build 10, are pending.</p>
+<p>The Simulator has no camera. For the focus and LiDAR fixes, these tests cover the waiting and retry rules, not the camera itself. The fixes have not been tested on a physical iPhone. Speed, memory use, battery life and distance accuracy on a phone are also pending for the 5.x builds.</p>
 </div></section>
 <section id="releases" tabindex="-1"><div data-document-language="th" lang="th">
 <h2 lang="th">ดาวน์โหลดซอร์สโค้ด</h2>
 <ul>
-<li lang="th"><strong>LunaV 4.2.0 (บิลด์ 10)</strong> เปิดซอร์สด้วย Xcode 27.1 ขึ้นไป แล้วทำตาม README ของแอปเพื่อเตรียมโมเดลและตั้งค่าการเซ็นแอป <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source">รายละเอียดรุ่น</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip">ซอร์ส ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/SHA256SUMS.txt">ค่า SHA-256</a></li>
+<li lang="th"><strong>LunaV 5.1.2 (บิลด์ 14)</strong> เปิดซอร์สด้วย Xcode 27.1 ขึ้นไป แล้วทำตาม README ของแอปเพื่อเตรียมโมเดลและตั้งค่าการเซ็นแอป ไฟล์โมเดลเป็นชุดเดียวกับ 5.1.1 <a href="https://github.com/koomean/visionassistant/releases/tag/v5.1.2-source">รายละเอียดรุ่น</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v5.1.2-source/LunaV-5.1.2-source.zip">ซอร์ส ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v5.1.2-source/SHA256SUMS.txt">ค่า SHA-256</a></li>
 <li lang="th"><strong>LunaV Lite 4.2.0 (บิลด์ 9)</strong> รุ่นสำหรับ iPhone และ iPad ที่ใช้ iOS หรือ iPadOS 27.0 ขึ้นไป <a href="lite.html">หน้า LunaV Lite</a> · <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite">ซอร์สรุ่น Lite</a></li>
 </ul>
 </div><div data-document-language="en" lang="en">
 <h2>Source releases</h2>
 <ul>
-<li><strong>LunaV 4.2.0 (build 10).</strong> Open the source in Xcode 27.1 or later. Follow the app README to prepare the models and configure signing. <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source">Release notes</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip">Source ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/SHA256SUMS.txt">SHA-256 checksum</a></li>
+<li><strong>LunaV 5.1.2 (build 14).</strong> Open the source in Xcode 27.1 or later. Follow the app README to prepare the models and configure signing. The model files are the same as in 5.1.1. <a href="https://github.com/koomean/visionassistant/releases/tag/v5.1.2-source">Release notes</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v5.1.2-source/LunaV-5.1.2-source.zip">Source ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v5.1.2-source/SHA256SUMS.txt">SHA-256 checksum</a></li>
 <li><strong>LunaV Lite 4.2.0 (build 9).</strong> The separate edition for iPhone and iPad requires iOS or iPadOS 27.0 or later. <a href="lite.html">LunaV Lite</a> · <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite">Lite source release</a></li>
 </ul>
 </div></section>
